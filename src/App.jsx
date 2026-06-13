@@ -1,16 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
-  ShieldAlert, Zap, Radio, Activity, Volume2, Phone, MapPin,
-  Cable, Wrench, CircuitBoard, Layers, Plug, Magnet,
+  ShieldAlert, Zap, Radio, Activity, Volume2, Mail, MapPin,
+  Cable, Wrench, CircuitBoard, Plug, Magnet,
   Menu, X,
 } from 'lucide-react';
-
-const WhatsAppIcon = ({ className = "w-7 h-7" }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-  </svg>
-);
 
 const SectionLabel = ({ children }) => (
   <span className="inline-block text-[#FF0000] text-[11px] font-black uppercase tracking-[0.3em] mb-3">
@@ -28,6 +22,7 @@ const fadeUp = (delay = 0) => ({
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [ampliModal, setAmpliModal] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -42,6 +37,7 @@ function App() {
 
   const navLinks = [
     { label: 'Productos', href: '#productos' },
+    { label: 'Pantallas', href: '#pantallas' },
     { label: 'Instalación', href: '#instalacion' },
     { label: 'Tecnología', href: '#tecnologia' },
   ];
@@ -75,12 +71,6 @@ function App() {
 
   const accesoriosItems = [
     {
-      icon: <Layers className="w-6 h-6" />,
-      title: 'Material Antivibrante',
-      sub: 'Silencio activo',
-      items: ['Plancha bituminosa 2 mm', 'Plancha butílica 3 mm — pro', 'Espuma cerrada de célula', 'Kit puertas delanteras completo'],
-    },
-    {
       icon: <Wrench className="w-6 h-6" />,
       title: 'Terminales & Conectores',
       sub: 'Contacto de precisión',
@@ -92,27 +82,19 @@ function App() {
       sub: 'Espuma & masa limp',
       items: ['Espuma acústica 10mm', 'Masa limp 3mm (maletero)', 'Sellador de cavidades aerosol', 'Panel fonoabsorbente 50x50cm'],
     },
-    {
-      icon: <ShieldAlert className="w-6 h-6" />,
-      title: 'Herrajes & Montaje',
-      sub: 'Fijación profesional',
-      items: ['Tornillería inox M5/M6 kit', 'Pasacables de goma Ø8/10/12mm', 'Bridas de nylon negras 100u', 'Canaleta recoge-cables 1m'],
-    },
   ];
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden font-sans text-[#111111]">
 
-      {/* WhatsApp flotante */}
+      {/* Gmail flotante */}
       <a
-        href="https://wa.me/34612582879"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-50 bg-[#25D366] hover:bg-[#1ebe57] text-white p-4 rounded-full shadow-[0_0_24px_rgba(37,211,102,0.55)] transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+        href="mailto:jbsonic15@gmail.com"
+        className="fixed bottom-8 right-8 z-50 bg-[#FF0000] hover:bg-[#cc0000] text-white p-4 rounded-full shadow-[0_0_24px_rgba(255,0,0,0.55)] transition-all duration-300 hover:scale-110 flex items-center justify-center group"
       >
-        <WhatsAppIcon />
+        <Mail className="w-7 h-7" />
         <span className="absolute right-full mr-4 bg-gray-900/95 backdrop-blur text-white px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-gray-700">
-          612 58 28 79
+          jbsonic15@gmail.com
         </span>
       </a>
 
@@ -145,12 +127,10 @@ function App() {
           </div>
 
           <a
-            href="https://wa.me/34612582879"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:jbsonic15@gmail.com"
             className="hidden md:flex items-center gap-2 px-6 py-2 rounded-full border border-white/60 text-white hover:bg-white hover:text-[#111111] transition-all duration-300 font-bold text-sm"
           >
-            <Phone className="w-4 h-4" /> 612 58 28 79
+            <Mail className="w-4 h-4" /> Contacto
           </a>
 
           <button
@@ -186,9 +166,7 @@ function App() {
             </motion.a>
           ))}
           <motion.a
-            href="https://wa.me/34612582879"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:jbsonic15@gmail.com"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: navLinks.length * 0.07 }}
@@ -196,7 +174,7 @@ function App() {
             className="flex items-center gap-3 px-8 py-4 bg-[#FF0000] text-white font-black text-sm uppercase tracking-widest mt-4"
             style={{ boxShadow: '0 0 30px rgba(255,0,0,0.5)' }}
           >
-            <Phone className="w-4 h-4" /> 612 58 28 79
+            <Mail className="w-4 h-4" /> Contacto
           </motion.a>
         </motion.div>
       )}
@@ -253,7 +231,7 @@ function App() {
             transition={{ duration: 0.8, delay: 0.75 }}
             className="text-white/60 text-base md:text-lg max-w-xl mx-auto mb-12 leading-relaxed"
           >
-            Audio de competición. Ingeniería sin compromiso. Para los que no solo escuchan la música, sino que la sienten en el pecho.
+            Audio de competición. Más que instalaciones, creamos experiencias.
           </motion.p>
 
           <motion.div
@@ -263,9 +241,7 @@ function App() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="https://wa.me/34612582879"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:jbsonic15@gmail.com"
               className="px-10 py-4 bg-[#FF0000] text-white font-black text-sm uppercase tracking-[0.2em] hover:bg-white hover:text-[#FF0000] transition-all duration-300"
               style={{ boxShadow: '0 0 35px rgba(255,0,0,0.6)' }}
             >
@@ -311,7 +287,7 @@ function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
 
-            {/* Card grande: Línea Competición con foto */}
+            {/* Card grande: Línea Hertz SPL Show con foto */}
             <motion.div
               {...fadeUp(0.1)}
               className="lg:col-span-2 bg-white rounded-2xl border border-gray-200 hover:border-[#FF0000]/50 hover:shadow-[0_4px_30px_rgba(255,0,0,0.12)] transition-all duration-500 overflow-hidden group"
@@ -319,17 +295,17 @@ function App() {
               <div className="relative h-64 overflow-hidden">
                 <img
                   src="/subwoofer.png"
-                  alt="Subwoofer JBsonic Competición"
+                  alt="Subwoofer Hertz SPL Show"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <span className="absolute top-4 left-4 px-3 py-1 bg-[#FF0000] text-white text-xs font-black uppercase tracking-wider">
-                  Gravedad Series
+                  Hertz SPL Show
                 </span>
               </div>
 
               <div className="p-8">
-                <h3 className="text-3xl font-black mb-2 text-[#111111]">Línea Competición</h3>
+                <h3 className="text-3xl font-black mb-2 text-[#111111]">Línea Hertz SPL Show</h3>
                 <p className="text-gray-500 mb-7 leading-relaxed text-sm">
                   Subwoofers SPL de alta excursión. Bobinas masivas, conos de ultra-baja masa y motores de potencia extrema para destrozar medidores.
                 </p>
@@ -338,11 +314,11 @@ function App() {
                 <div className="overflow-x-auto -mx-1">
                   <div className="min-w-[280px] space-y-2 px-1">
                     {[
-                      { mod: 'GRV-8',  size: '8"',  rms: '800W',  ohm: '2Ω / 4Ω' },
-                      { mod: 'GRV-10', size: '10"', rms: '1200W', ohm: '2Ω / 4Ω' },
-                      { mod: 'GRV-12', size: '12"', rms: '2000W', ohm: '2Ω / 4Ω' },
-                      { mod: 'GRV-15', size: '15"', rms: '3500W', ohm: '2Ω / 4Ω' },
-                      { mod: 'GRV-18', size: '18"', rms: '5000W', ohm: '1Ω / 2Ω' },
+                      { mod: 'SS 8 D2/D4',  size: '8"',  rms: '700 – 800W',   ohm: 'D2 / D4' },
+                      { mod: 'SX 250 D.2',  size: '10"', rms: '1200W',         ohm: 'D2'      },
+                      { mod: 'SX 300 D.2',  size: '12"', rms: '1500 – 2000W',  ohm: 'D2'      },
+                      { mod: 'SX 380 D.2',  size: '15"', rms: '2000 – 2500W',  ohm: 'D2'      },
+                      { mod: 'SX 460 D.1',  size: '18"', rms: '2500 – 3000W',  ohm: 'D1'      },
                     ].map((p, i) => (
                       <div
                         key={i}
@@ -374,18 +350,27 @@ function App() {
                 </div>
                 <ul className="space-y-2">
                   {[
-                    'Tweeter Dome 25mm — 150W',
-                    'Tweeter Bullet 20mm — 100W',
-                    'Medio 4" — 200W RMS',
-                    'Medio 6" — 300W RMS',
-                    'Kit 2 vías 6.5" componentes',
-                    'Kit 3 vías completo 6.5"',
-                    'Sub SQ 10" — 500W RMS',
-                    'Sub SQ 12" — 800W RMS',
+                    { label: 'Tweeter Dome 25mm — 150W',     img: '/sq-tweeter-dome.png'   },
+                    { label: 'Tweeter Bullet 20mm — 100W',   img: '/sq-tweeter-bullet.png' },
+                    { label: 'Medio 4" — 200W RMS',          img: '/sq-medio-4.png'        },
+                    { label: 'Medio 6" — 300W RMS',          img: '/sq-medio-6.png'        },
+                    { label: 'Kit 2 vías 6.5" componentes',  img: '/sq-kit-2vias.png'      },
+                    { label: 'Kit 3 vías completo 6.5"',     img: '/sq-kit-3vias.png'      },
+                    { label: 'Sub SQ 10" — 500W RMS',        img: '/sq-sub-10.png'         },
+                    { label: 'Sub SQ 12" — 800W RMS',        img: '/sq-sub-12.png'         },
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-2.5 text-gray-600 text-sm">
                       <span className="w-1.5 h-1.5 bg-[#FF0000] rounded-full flex-shrink-0 opacity-70" />
-                      {item}
+                      {item.img ? (
+                        <button
+                          onClick={() => setAmpliModal(item)}
+                          className="hover:text-[#FF0000] transition-colors hover:underline underline-offset-2 text-left"
+                        >
+                          {item.label}
+                        </button>
+                      ) : (
+                        <span>{item.label}</span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -404,22 +389,115 @@ function App() {
                 </div>
                 <ul className="space-y-2">
                   {[
-                    'Mono 500W RMS — Clase D',
-                    'Mono 1000W RMS — Clase D',
-                    'Mono 2000W RMS — Clase D',
-                    'Mono 3500W RMS — Clase D',
-                    '4 canales 4×100W — Clase AB',
-                    '4 canales 4×200W — Clase D',
-                    '5 canales 4×75W + 1×500W',
+                    { label: 'Mono 500W RMS — Clase D',     img: '/ampli-mono-500w.png'  },
+                    { label: 'Mono 1000W RMS — Clase D',    img: '/ampli-mono-1000w.png' },
+                    { label: 'Mono 2000W RMS — Clase D',    img: '/ampli-mono-2000w.png' },
+                    { label: 'Mono 3500W RMS — Clase D',    img: '/ampli-mono-3500w.png' },
+                    { label: '4 canales 4×100W — Clase AB', img: '/ampli-4ch-100w.png'   },
+                    { label: '4 canales 4×200W — Clase D',  img: '/ampli-4ch-200w.png'   },
+                    { label: '5 canales 4×75W + 1×500W',    img: '/ampli-5ch.png'        },
                   ].map((item, i) => (
-                    <li key={i} className="flex items-center gap-2.5 text-gray-600 text-sm">
-                      <span className="w-1.5 h-1.5 bg-[#FF0000] rounded-full flex-shrink-0 opacity-70" />
-                      {item}
+                    <li key={i}>
+                      <button
+                        onClick={() => setAmpliModal(item)}
+                        className="flex items-center gap-2.5 text-gray-600 text-sm hover:text-[#FF0000] transition-colors group/btn w-full text-left"
+                      >
+                        <span className="w-1.5 h-1.5 bg-[#FF0000] rounded-full flex-shrink-0 opacity-70 group-hover/btn:opacity-100 transition-opacity" />
+                        <span className="group-hover/btn:underline underline-offset-2">{item.label}</span>
+                      </button>
                     </li>
                   ))}
                 </ul>
               </motion.div>
             </div>
+          </div>
+
+          {/* Líneas Kicker + Rockford Fosgate */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+            {/* Card Kicker */}
+            <motion.div
+              {...fadeUp(0.1)}
+              className="bg-white rounded-2xl border border-gray-200 hover:border-[#FF0000]/50 hover:shadow-[0_4px_30px_rgba(255,0,0,0.12)] transition-all duration-500 overflow-hidden"
+            >
+              <div className="relative h-24 flex items-center px-8" style={{ background: 'linear-gradient(135deg, #111111 0%, #2a2a2a 100%)' }}>
+                <span className="text-3xl font-black tracking-widest text-white uppercase">KICKER</span>
+                <span className="ml-auto px-3 py-1 bg-[#FF0000] text-white text-xs font-black uppercase tracking-wider">
+                  Competition
+                </span>
+              </div>
+              <div className="p-7">
+                <h3 className="text-2xl font-black mb-1 text-[#111111]">Línea Kicker</h3>
+                <p className="text-gray-500 mb-6 leading-relaxed text-sm">
+                  Solo-Baric L7S de cono cuadrado para máximo desplazamiento de aire. CompVX para SPL de alta eficiencia.
+                </p>
+                <div className="text-[10px] font-black uppercase tracking-widest text-[#FF0000] mb-3">Modelos disponibles</div>
+                <div className="space-y-2">
+                  {[
+                    { mod: 'L7S 8"',     size: '8"',  rms: '450W',  ohm: 'D2 / D4', img: '/kicker-l7s-8.png'     },
+                    { mod: 'L7S 10"',    size: '10"', rms: '600W',  ohm: 'D2 / D4', img: '/kicker-l7s-10.png'    },
+                    { mod: 'L7S 12"',    size: '12"', rms: '750W',  ohm: 'D2 / D4', img: '/kicker-l7s-12.png'    },
+                    { mod: 'L7S 15"',    size: '15"', rms: '1000W', ohm: 'D2 / D4', img: '/kicker-l7s-15.png'    },
+                    { mod: 'CompVX 10"', size: '10"', rms: '600W',  ohm: 'D2 / D4', img: '/kicker-compvx-10.png' },
+                    { mod: 'CompVX 12"', size: '12"', rms: '800W',  ohm: 'D2 / D4', img: '/kicker-compvx-12.png' },
+                    { mod: 'CompVX 15"', size: '15"', rms: '1000W', ohm: 'D2 / D4', img: '/kicker-compvx-15.png' },
+                  ].map((p, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setAmpliModal({ label: `Kicker ${p.mod}`, img: p.img })}
+                      className="w-full grid grid-cols-4 items-center py-2.5 px-3 sm:px-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-[#FF0000]/50 hover:bg-red-50 transition-colors text-xs sm:text-sm text-left"
+                    >
+                      <span className="font-black text-[#111111]">{p.mod}</span>
+                      <span className="text-gray-500 text-center">{p.size}</span>
+                      <span className="text-[#FF0000] font-bold text-center">{p.rms} RMS</span>
+                      <span className="text-gray-400 text-xs text-right">{p.ohm}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Card Rockford Fosgate */}
+            <motion.div
+              {...fadeUp(0.2)}
+              className="bg-white rounded-2xl border border-gray-200 hover:border-[#FF0000]/50 hover:shadow-[0_4px_30px_rgba(255,0,0,0.12)] transition-all duration-500 overflow-hidden"
+            >
+              <div className="relative h-24 flex items-center px-8" style={{ background: 'linear-gradient(135deg, #8B0000 0%, #CC0000 100%)' }}>
+                <span className="text-2xl font-black tracking-wide text-white uppercase leading-tight">ROCKFORD<br/>FOSGATE</span>
+                <span className="ml-auto px-3 py-1 bg-white text-[#CC0000] text-xs font-black uppercase tracking-wider">
+                  Power & Punch
+                </span>
+              </div>
+              <div className="p-7">
+                <h3 className="text-2xl font-black mb-1 text-[#111111]">Línea Rockford Fosgate</h3>
+                <p className="text-gray-500 mb-6 leading-relaxed text-sm">
+                  Serie Punch P3 para SPL equilibrado. Serie Power T1 para potencia de competición con tecnología VAST patentada.
+                </p>
+                <div className="text-[10px] font-black uppercase tracking-widest text-[#FF0000] mb-3">Modelos disponibles</div>
+                <div className="space-y-2">
+                  {[
+                    { mod: 'Punch P3 10"', size: '10"', rms: '500W',  ohm: 'D2 / D4', img: '/rf-punch-p3-10.png' },
+                    { mod: 'Punch P3 12"', size: '12"', rms: '600W',  ohm: 'D2 / D4', img: '/rf-punch-p3-12.png' },
+                    { mod: 'Punch P3 15"', size: '15"', rms: '600W',  ohm: 'D2 / D4', img: '/rf-punch-p3-15.png' },
+                    { mod: 'Power T1 10"', size: '10"', rms: '600W',  ohm: 'D2 / D4', img: '/rf-power-t1-10.png' },
+                    { mod: 'Power T1 12"', size: '12"', rms: '800W',  ohm: 'D2 / D4', img: '/rf-power-t1-12.png' },
+                    { mod: 'Power T1 15"', size: '15"', rms: '1000W', ohm: 'D2 / D4', img: '/rf-power-t1-15.png' },
+                  ].map((p, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setAmpliModal({ label: `Rockford Fosgate ${p.mod}`, img: p.img })}
+                      className="w-full grid grid-cols-4 items-center py-2.5 px-3 sm:px-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-[#FF0000]/50 hover:bg-red-50 transition-colors text-xs sm:text-sm text-left"
+                    >
+                      <span className="font-black text-[#111111]">{p.mod}</span>
+                      <span className="text-gray-500 text-center">{p.size}</span>
+                      <span className="text-[#FF0000] font-bold text-center">{p.rms} RMS</span>
+                      <span className="text-gray-400 text-xs text-right">{p.ohm}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
           </div>
 
           {/* Banner instalaciones — imagen oscura, overlay oscuro, texto blanco (correcto) */}
@@ -446,9 +524,7 @@ function App() {
                   Desde deportivos hasta SUV, llevamos el audio al límite físico del vehículo.
                 </p>
                 <a
-                  href="https://wa.me/34612582879"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:jbsonic15@gmail.com"
                   className="inline-block px-5 sm:px-7 py-2.5 sm:py-3 bg-[#FF0000] text-white font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-white hover:text-[#FF0000] transition-all duration-300"
                   style={{ boxShadow: '0 0 20px rgba(255,0,0,0.4)' }}
                 >
@@ -457,6 +533,177 @@ function App() {
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── PANTALLAS ANDROID & CARPLAY ────────────────────────────── */}
+      <section id="pantallas" className="py-28 bg-[#f8f8f8] relative border-t border-gray-200 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#FF0000]/4 blur-[160px] rounded-full" />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#FF0000]/3 blur-[120px] rounded-full" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+
+          {/* Cabecera */}
+          <motion.div {...fadeUp(0)} className="mb-14">
+            <SectionLabel>Multimedia & Conectividad</SectionLabel>
+            <h2 className="text-4xl sm:text-5xl font-black mb-4 leading-tight">
+              Pantallas Android &{' '}
+              <span className="text-[#FF0000]">CarPlay</span>
+            </h2>
+            <p className="text-gray-500 max-w-xl leading-relaxed">
+              Instalamos pantallas Android y Apple CarPlay para todo tipo de vehículo. Tu coche conectado, con GPS integrado, manos libres y control total desde la pantalla.
+            </p>
+          </motion.div>
+
+          {/* Grid principal: 3 categorías */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+            {/* Android */}
+            <motion.div
+              {...fadeUp(0.1)}
+              className="bg-white rounded-2xl border border-gray-200 hover:border-[#FF0000]/50 hover:shadow-[0_4px_30px_rgba(255,0,0,0.10)] transition-all duration-500 overflow-hidden group"
+            >
+              <div
+                className="relative h-44 overflow-hidden cursor-pointer"
+                onClick={() => setAmpliModal({ label: 'Pantallas Android', img: '/pantalla-android.png' })}
+              >
+                <img src="/pantalla-android.png" alt="Pantalla Android" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#FF0000] text-white text-[10px] font-black uppercase tracking-wider">Android OS</span>
+              </div>
+              <div className="p-7">
+                <div className="text-[10px] font-black uppercase tracking-widest text-[#FF0000] mb-1">Sistema operativo</div>
+                <h3 className="text-xl font-black text-[#111111] mb-1">Pantallas Android</h3>
+                <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+                  Android OS con acceso a Google Maps, Waze, Spotify y cualquier app de Google Play. WiFi, 4G y actualizaciones OTA.
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    '7" / 9" / 10" / 12" táctil',
+                    'Android 12 / 13',
+                    'GPS integrado + WiFi + BT 5.0',
+                    'Entrada cámara trasera',
+                    'Control de volante compatible',
+                    'DSP de audio incorporado',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-center gap-2.5 text-gray-600 text-sm">
+                      <span className="w-1.5 h-1.5 bg-[#FF0000] rounded-full flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* Apple CarPlay */}
+            <motion.div
+              {...fadeUp(0.2)}
+              className="bg-white rounded-2xl border border-gray-200 hover:border-[#FF0000]/50 hover:shadow-[0_4px_30px_rgba(255,0,0,0.10)] transition-all duration-500 overflow-hidden"
+            >
+              <div className="h-2 bg-[#111111]" />
+              <div className="p-7">
+                <div className="text-[10px] font-black uppercase tracking-widest text-[#FF0000] mb-1">Ecosistema Apple</div>
+                <h3 className="text-xl font-black text-[#111111] mb-1">Apple CarPlay</h3>
+                <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+                  Integración nativa con iPhone. Maps, llamadas, mensajes y música desde la pantalla del coche con interfaz CarPlay certificada.
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    'CarPlay con y sin cable',
+                    'Android Auto simultáneo',
+                    'Pantalla desde 7" a 10"',
+                    'Siri por voz desde el volante',
+                    'Mirroring de pantalla iPhone',
+                    'Compatible con iOS 14+',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-center gap-2.5 text-gray-600 text-sm">
+                      <span className="w-1.5 h-1.5 bg-[#111111] rounded-full flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* OEM específicas */}
+            <motion.div
+              {...fadeUp(0.3)}
+              className="bg-white rounded-2xl border border-gray-200 hover:border-[#FF0000]/50 hover:shadow-[0_4px_30px_rgba(255,0,0,0.10)] transition-all duration-500 overflow-hidden"
+            >
+              <div className="h-2 bg-gradient-to-r from-[#FF0000] to-[#111111]" />
+              <div className="p-7">
+                <div className="text-[10px] font-black uppercase tracking-widest text-[#FF0000] mb-1">Modelos específicos</div>
+                <h3 className="text-xl font-black text-[#111111] mb-1">OEM por Modelo</h3>
+                <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+                  Pantallas diseñadas para el hueco exacto de tu vehículo. Sin adaptadores, sin huecos, aspecto de fábrica con tecnología moderna.
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    { label: 'VW / Seat / Skoda',       img: '/oem-vw.png'    },
+                    { label: 'BMW / Mini',               img: '/oem-bmw.png'   },
+                    { label: 'Ford / Opel / Renault',    img: '/oem-ford.png'  },
+                    { label: 'Toyota / Nissan / Hyundai',img: '/oem-toyota.png'},
+                    { label: 'Peugeot / Citroën / DS',   img: null             },
+                    { label: 'Mercedes / Audi',          img: null             },
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-center gap-2.5 text-gray-600 text-sm">
+                      <span className="w-1.5 h-1.5 bg-[#FF0000] rounded-full flex-shrink-0 opacity-70" />
+                      {item.img ? (
+                        <button
+                          onClick={() => setAmpliModal({ label: item.label, img: item.img })}
+                          className="hover:text-[#FF0000] transition-colors hover:underline underline-offset-2 text-left"
+                        >
+                          {item.label}
+                        </button>
+                      ) : (
+                        <span>{item.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Fila de características destacadas */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+            {[
+              { val: '+50',   label: 'Marcas de coches compatibles' },
+              { val: '7–12"', label: 'Tamaños de pantalla disponibles' },
+              { val: '4K',    label: 'Resolución máxima de pantalla' },
+              { val: '100%',  label: 'Instalación limpia y sin rastro' },
+            ].map((s, i) => (
+              <motion.div
+                key={i}
+                {...fadeUp(0.1 * i)}
+                className="bg-white rounded-2xl border border-gray-200 p-5 text-center hover:border-[#FF0000]/40 transition-all duration-300"
+              >
+                <div className="text-3xl font-black text-[#FF0000] mb-1">{s.val}</div>
+                <div className="text-xs text-gray-500 leading-snug">{s.label}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Banner CTA */}
+          <motion.div
+            {...fadeUp(0.2)}
+            className="flex flex-col sm:flex-row items-center justify-between gap-6 bg-white rounded-2xl border border-gray-200 p-8 hover:border-[#FF0000]/30 transition-all duration-300"
+          >
+            <div>
+              <h3 className="text-2xl font-black mb-1 text-[#111111]">¿No sabes qué pantalla encaja en tu coche?</h3>
+              <p className="text-gray-500 text-sm">Dinos la marca, modelo y año y te buscamos la solución exacta.</p>
+            </div>
+            <a
+              href="mailto:jbsonic15@gmail.com"
+              className="flex-shrink-0 px-8 py-4 bg-[#FF0000] text-white font-black text-sm uppercase tracking-[0.2em] hover:bg-[#cc0000] transition-all duration-300 whitespace-nowrap rounded-none"
+              style={{ boxShadow: '0 0 20px rgba(255,0,0,0.3)' }}
+            >
+              Consultar pantalla
+            </a>
+          </motion.div>
+
         </div>
       </section>
 
@@ -570,13 +817,11 @@ function App() {
               <p className="text-gray-500">Cuéntanos tu sistema y te decimos exactamente qué necesitas.</p>
             </div>
             <a
-              href="https://wa.me/34612582879"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:jbsonic15@gmail.com"
               className="flex-shrink-0 px-8 py-4 bg-[#FF0000] text-white font-black text-sm uppercase tracking-[0.2em] hover:bg-[#cc0000] transition-all duration-300 whitespace-nowrap"
               style={{ boxShadow: '0 0 20px rgba(255,0,0,0.3)' }}
             >
-              Hablar con un técnico
+              Escribir un email
             </a>
           </motion.div>
         </div>
@@ -686,16 +931,14 @@ function App() {
           <motion.div {...fadeUp()}>
             <Radio className="w-14 h-14 text-[#FF0000] mx-auto mb-8 animate-pulse" />
             <h2 className="text-3xl md:text-6xl font-black text-[#111111] leading-tight mb-10">
-              DISEÑADO PARA LOS QUE NO SOLO{' '}
+              CREADO PARA QUIENES BUSCAN ALGO MÁS QUE{' '}
               <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg, #FF0000, #cc0000)' }}>
-                ESCUCHAN LA MÚSICA
+                SONIDO
               </span>
-              , SINO QUE LA SIENTEN EN EL PECHO.
+              : UNA EXPERIENCIA QUE SE SIENTE.
             </h2>
             <a
-              href="https://wa.me/34612582879"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:jbsonic15@gmail.com"
               className="inline-block px-12 py-5 bg-[#FF0000] text-white font-black text-lg uppercase tracking-widest hover:bg-[#cc0000] transition-all duration-300"
               style={{ boxShadow: '0 4px 30px rgba(255,0,0,0.4)' }}
             >
@@ -743,13 +986,20 @@ function App() {
             <h4 className="text-xs font-black uppercase tracking-[0.25em] text-gray-400 mb-5">Contacto</h4>
             <ul className="space-y-3 text-sm text-gray-600">
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#FF0000] flex-shrink-0" />
-                <a href="tel:+34612582879" className="hover:text-[#FF0000] transition-colors">612 58 28 79</a>
+                <Mail className="w-4 h-4 text-[#FF0000] flex-shrink-0" />
+                <a href="mailto:jbsonic15@gmail.com" className="hover:text-[#FF0000] transition-colors">jbsonic15@gmail.com</a>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#25D366] flex-shrink-0"><WhatsAppIcon className="w-4 h-4" /></span>
-                <a href="https://wa.me/34612582879" target="_blank" rel="noopener noreferrer" className="hover:text-[#FF0000] transition-colors">
-                  WhatsApp directo
+                <svg className="w-4 h-4 text-[#FF0000] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+                <a
+                  href="https://www.instagram.com/jbsonic7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#FF0000] transition-colors"
+                >
+                  @jbsonic7
                 </a>
               </li>
               <li className="flex items-start gap-2 pt-1">
@@ -774,6 +1024,35 @@ function App() {
           </p>
         </div>
       </footer>
+
+
+      {/* Modal amplificador */}
+      {ampliModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          onClick={() => setAmpliModal(null)}
+        >
+          <div
+            className="relative bg-white rounded-2xl overflow-hidden shadow-2xl max-w-lg w-full"
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setAmpliModal(null)}
+              className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center bg-black/60 hover:bg-[#FF0000] text-white rounded-full transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <img
+              src={ampliModal.img}
+              alt={ampliModal.label}
+              className="w-full object-contain max-h-[70vh]"
+            />
+            <div className="px-6 py-4 border-t border-gray-100">
+              <p className="font-black text-[#111111] text-sm">{ampliModal.label}</p>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
